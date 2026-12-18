@@ -55,10 +55,39 @@ function startGame() {
 }
 
 function showTurn() {
-    turnText.textContent = "اللاعب رقم " + (currentPlayer+1) + "خذ التلفون: ";
+    turnText.textContent = "اللاعب رقم " + (currentPlayer+1) + " خذ التلفون: ";
     showBtn.classList.remove("hidden");
     cardEl.classList.add("hidden");
     nextBtn.classList.add("hidden");
 }
 
+function showCard() {
+    if (currentPlayer === imposter) {
+        cardEl.textContent = "أنت الدخيل🕵️‍♂️";
+    } else {
+        cardEl.textContent = secretWord;
+    }
+    cardEl.classList.remove("hidden");
+    showBtn.classList.add("hidden");
+    nextBtn.classList.remove("hidden");
+}
+
+function nextPlayer() {
+    currentPlayer++;
+    if (currentPlayer < playersCount) {
+        showTurn();
+    } else {
+        resultBtn.textContent = "";
+        showScreen(endScreen);
+    }
+}
+
+function revealImposter() {
+    resultBtn.textContent = "الدخيل هو اللاعب رقم: " + (imposter + 1);
+}
+
 startBtn.addEventListener("click", startGame);
+showBtn.addEventListener("click", showCard);
+nextBtn.addEventListener("click", nextPlayer);
+revealBtn.addEventListener("click", revealImposter);
+againBtn.addEventListener("click", () => showScreen(setupScreen));
