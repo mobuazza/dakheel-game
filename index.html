@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدخيل</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>الدخيل🕵️‍♂️</h1>
+
+    <section id="setup-screen">
+        <p>كم عدد اللاعبين؟</p>
+        <input type="number" id="players-count" value="4" min="3" max="12">
+        <button id="start-btn">ابدأ</button>
+    </section>
+
+    <section id="card-screen" class="hidden">
+        <p id="turn-text"></p>
+        <button id="show-btn">اكشف بطاقتي</button>
+        <div id="card" class="hidden"></div>
+        <button id="next-btn" class="hidden">التالي</button>
+    </section>
+
+    <section id="end-screen" class="hidden">
+        <p>ابدأ النقاش🗣️</p>
+        <button id="reveal-btn">اكشف الدخيل</button>
+        <p id="result"></p>
+        <button id="again-btn">لعبة جديدة</button>
+    </section>
+</body>
+</html>
