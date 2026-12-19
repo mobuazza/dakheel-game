@@ -42,10 +42,18 @@ function randomItem(list) {
 
 function startGame() {
     playersCount = Number(playersInput.value);
-    if (playersCount < 3) {
-        alert("لازم 3 لاعبين على الأقل");
+    if (playersCount < 3 || playersCount > 12) {
+        alert("عدد اللاعبين من 3 إلى 12");
         return;
     }
+
+    const inputs = document.querySelectorAll(".name-input");
+    names = [];
+    for (let i = 0; i<playersCount; i++) {
+        const typed = inputs[i].value.trim();
+        names.push(typed || "لاعب " + (i+1));
+    }
+
     const words = categories[categorySelect.value];
     secretWord = randomItem(words);
     imposter = Math.floor(Math.random()*playersCount);
@@ -55,7 +63,7 @@ function startGame() {
 }
 
 function showTurn() {
-    turnText.textContent = "اللاعب رقم " + (currentPlayer+1) + " خذ التلفون: ";
+    turnText.textContent = names[currentPlayer] + " خذ التلفون: ";
     showBtn.classList.remove("hidden");
     cardEl.classList.add("hidden");
     nextBtn.classList.add("hidden");
@@ -83,7 +91,7 @@ function nextPlayer() {
 }
 
 function revealImposter() {
-    resultBtn.textContent = "الدخيل هو اللاعب رقم: " + (imposter + 1);
+    resultBtn.textContent = "الدخيل هو اللاعب: " + names[imposter];
 }
 
 startBtn.addEventListener("click", startGame);
@@ -91,3 +99,21 @@ showBtn.addEventListener("click", showCard);
 nextBtn.addEventListener("click", nextPlayer);
 revealBtn.addEventListener("click", revealImposter);
 againBtn.addEventListener("click", () => showScreen(setupScreen));
+
+const nameBox = document.getElementById("name-box");
+let names = [];
+
+function renderNameInputs() {
+    nameBox.innerHTML = "";
+    const count = Math.min(Number(playersInput.value), 12);
+    for (let i = 0; i<count; i++) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "name-input";
+        input.placeholder = "اسم اللاعب " + (i+1);
+        nameBox.appendChild(input);
+    }
+}
+
+playersInput.addEventListener("input", renderNameInputs);
+renderNameInputs();
